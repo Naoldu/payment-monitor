@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 
 URL="${URL:-http://localhost:8000}"
 LOG="${LOG:-logs/payments.log}"
-LINES=300        # about the last 30 seconds
+PAYMENTS_TO_CHECK=300        # about the last 30 seconds
 MAX_PERCENT=10   # same threshold as the Prometheus alert
 problem=0
 
@@ -18,7 +18,7 @@ else
 fi
 
 if [[ -s "$LOG" ]]; then
-  recent=$(tail -n "$LINES" "$LOG")
+  recent=$(tail -n "$PAYMENTS_TO_CHECK" "$LOG")
   total=$(wc -l <<<"$recent")
   errors=$(grep -c '"status": "error"' <<<"$recent")
   percent=$((errors * 100 / total))
