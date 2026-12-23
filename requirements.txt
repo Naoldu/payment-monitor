@@ -1,0 +1,2 @@
+matplotlib>=3.8
+prometheus_client==0.27.0
